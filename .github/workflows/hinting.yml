@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for f in static/fonts/ArkerionSans-Regular.ttf static/fonts/ArkerionMono-Regular.ttf; do
+          for f in static/fonts/ArkerionSans-Regular.ttf static/fonts/ArkerionSans-Bold.ttf static/fonts/ArkerionMono-Regular.ttf; do
             if python -c "import sys; from fontTools.ttLib import TTFont; sys.exit(0 if 'fpgm' in TTFont(sys.argv[1]) else 1)" "$f"; then
               echo "$f : déjà hinté"
               continue

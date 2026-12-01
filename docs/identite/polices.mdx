@@ -22,6 +22,7 @@ Tous les fichiers se trouvent aussi dans [`static/fonts`](https://github.com/Orv
 | Fichier | Police |
 |---|---|
 | `ArkerionSans-Regular.ttf` / `.otf` | Arkerion Sans Regular |
+| `ArkerionSans-Bold.ttf` / `.otf` | Arkerion Sans Bold |
 | `ArkerionMono-Regular.ttf` / `.otf` | Arkerion Mono Regular |
 | `v2/ArkerionSans-Regular-v2.otf` / `.ttf` | Arkerion Sans v2 : lettres du nom Arkerion redessinées ([détails](./arkerion-sans-v2)) |
 | `etudes/ArkerionSans-Clarte.ttf` | Variante d'étude Clarté |
@@ -35,6 +36,14 @@ Copiez les fichiers TTF dans votre projet, puis déclarez les polices en CSS :
 @font-face {
   font-family: "Arkerion Sans";
   src: url("./fonts/ArkerionSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arkerion Sans";
+  src: url("./fonts/ArkerionSans-Bold.ttf") format("truetype");
+  font-weight: 700;
   font-display: swap;
 }
 
@@ -92,6 +101,8 @@ Un éditeur de test, fait maison, pour voir Arkerion Mono en situation : numéro
 ## Statut
 
 :::caution Versions d'étude : Arkerion Sans 0.15, Arkerion Mono 0.3
+Arkerion Sans a désormais une graisse **Bold**. Elle est calculée à partir du Regular 0.15, pas redessinée lettre par lettre : chaque contour est décalé vers l'extérieur (24 unités à l'horizontale, 16 à la verticale), si bien que les fûts passent d'environ 82–86 à 130–134 unités et les traverses de 74–78 à 106–110, avec les mêmes hauteurs que le Regular (hauteur d'x 532, capitales 700, ascendantes 740, descendantes −200). Les points restent ronds, les accents et les empattements du A et du N prennent moins de gras que les lettres, les chasses grandissent de 34 unités et le crénage est repris du Regular (script `sources/graisse_bold.py`). Le site, lui, reste composé en Regular.
+
 En 0.2, le p, le q, le b, le d et le r d'Arkerion Sans sont reconstruits à partir de l'arche du n : panses plus droites, jonctions plus fines, et un r au bras plus long coupé à plat (script `sources/retouches_v0_2.py`).
 
 En 0.3, le o et le O sont élargis (+45 et +61 unités) en gardant leur ovale, leurs épaisseurs et leur espacement ; ô et Q suivent (script `sources/retouches_v0_3.py`).
@@ -127,5 +138,5 @@ Les polices sont générées par paramètres à partir des sources du dossier `s
 1. reprendre les dessins dans un éditeur de polices (FontLab, Glyphs) et fusionner les contours qui se chevauchent ;
 2. ajouter le hinting pour la netteté à petite taille sous Windows ;
 3. compléter le jeu de caractères : guillemets français, tiret long, points de suspension, ligatures des lettres o et e ;
-4. dessiner les graisses Medium, Semibold et Bold, puis exporter en WOFF2.
+4. dessiner les graisses Medium et Semibold, reprendre le Bold à la main (accolades, tilde, raccords), puis exporter en WOFF2.
 :::

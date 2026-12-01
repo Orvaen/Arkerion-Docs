@@ -10,6 +10,16 @@
   font-display: swap;
 }
 
+/* Graisse Bold : déclarée sous son propre nom pour ne pas modifier le texte du site,
+   qui reste composé en Regular (voir --ifm-font-weight-bold plus bas). */
+@font-face {
+  font-family: 'Arkerion Sans Bold';
+  src: url('../fonts/ArkerionSans-Bold.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Nom « Arkerion » : dessin v2 (14 glyphes de l'étude, crénage compris). */
 @font-face {
   font-family: 'Arkerion Wordmark';

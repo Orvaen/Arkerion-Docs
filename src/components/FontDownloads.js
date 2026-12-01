@@ -17,6 +17,15 @@ const FONTS = [
     mono: false,
   },
   {
+    name: 'Arkerion Sans Bold',
+    version: '0.15',
+    role: 'Titres, emphase et boutons.',
+    file: 'ArkerionSans-Bold',
+    sample: 'Aa',
+    mono: false,
+    bold: true,
+  },
+  {
     name: 'Arkerion Mono',
     version: '0.3',
     role: 'Code, terminal et éditeur.',
@@ -45,7 +54,7 @@ export default function FontDownloads() {
       <div className={styles.grid}>
         {FONTS.map((f) => (
           <div key={f.name} className={styles.card}>
-            <span className={clsx(styles.sample, f.mono && styles.sampleMono)} aria-hidden="true">
+            <span className={clsx(styles.sample, f.mono && styles.sampleMono, f.bold && styles.sampleBold)} aria-hidden="true">
               {f.sample}
             </span>
             <div className={styles.meta}>
@@ -63,7 +72,7 @@ export default function FontDownloads() {
       </div>
       <div className={styles.all}>
         <Download href={`${base}arkerion-polices.zip`} label="Tout télécharger" hint=".zip, TTF et OTF" />
-        <span className={styles.note}>Graisse Regular uniquement, versions d'étude.</span>
+        <span className={styles.note}>Arkerion Sans en Regular et Bold, Arkerion Mono en Regular ; versions d'étude.</span>
       </div>
     </div>
   );

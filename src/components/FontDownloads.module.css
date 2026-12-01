@@ -26,6 +26,10 @@
   text-align: center;
 }
 
+.sampleBold {
+  font-family: 'Arkerion Sans Bold', var(--ark-sans);
+}
+
 .sampleMono {
   font-family: var(--ifm-font-family-monospace);
   font-feature-settings: 'calt' 1;
